@@ -7,11 +7,11 @@ public class RPGCharacter {
     private Sword sword;
     private Shield shield;
     public RPGCharacter(double level,String name,double baseRunSpeed){
-        this.level=level;
+        this.level=(level<0)?0:level;
         this.name=name;
         this.hp=this.getMaxHp();
         this.mana=this.getMaxMana();
-        this.baseRunSpeed=baseRunSpeed;
+        this.baseRunSpeed=(baseRunSpeed<0)?0:baseRunSpeed;
     }
     public double getMaxHp(){return 100+10*this.level;}
     public double getMaxMana(){return 50+2*this.level;}
@@ -44,14 +44,12 @@ public class RPGCharacter {
     public void unequipSword(){
         this.sword=null;
     }
-    public String getName() { return name; }
+    public String getName() {return name;}
     public double getLevel() { return level; }
     public double getHp() { return hp; }
     public double getMana() { return mana; }
     public boolean isAlive() { return hp > 0; }
     public Sword getSword() { return sword; }
     public Shield getShield() { return shield; }
-
-
 
 }

@@ -2,8 +2,12 @@ public class Sword {
     private final double d;
     private double level;
     public Sword(double damage,double level){
-        this.d=damage;
-        this.level=level;
+        this.d=(damage<0)?0:damage;
+        this.level=(level<0)?0:level;
+    }
+    public Sword(Sword sword){
+        this.d=sword.d;
+        this.level=sword.level;
     }
     public void levelUp(){
         level++;
