@@ -9,7 +9,7 @@ public class Shield {
         this.def=shield.def;
         this.level=shield.level;
     }
-    public void levelup(){
+    public void levelUp(){
         level++;
     }
     public double getLevel(){return level;}

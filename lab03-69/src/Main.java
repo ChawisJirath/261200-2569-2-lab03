@@ -5,14 +5,13 @@ public class Main {
         RPGCharacter lancelot = new RPGCharacter(4, "Lancelot", 110);
 
         System.out.println("=== Initial Status ===");
-        System.out.println(arthur.getName() + " | HP: " + arthur.getHp() + " | Speed: " + arthur.getRunSpeed());
-        System.out.println(lancelot.getName() + " | HP: " + lancelot.getHp() + " | Speed: " + lancelot.getRunSpeed());
+        System.out.println(arthur.getName() + " | HP: " + arthur.getHp() + " | Mana: " + arthur.getMana() + " | Speed: " + arthur.getRunSpeed());
+        System.out.println(lancelot.getName() + " | HP: " + lancelot.getHp() + " | Mana: " + lancelot.getMana() + " | Speed: " + lancelot.getRunSpeed());
         System.out.println();
 
         Sword excalibur = new Sword(40, 1);
         Shield aegis = new Shield(15, 1);
         Sword rapier = new Sword(35, 2);
-
 
         arthur.equipSword(excalibur);
         arthur.equipShield(aegis);
@@ -23,9 +22,8 @@ public class Main {
         System.out.println(lancelot.getName() + " Speed: " + lancelot.getRunSpeed());
         System.out.println();
 
-
         excalibur.levelUp();
-        aegis.levelup();
+        aegis.levelUp();
         System.out.println("=== Upgrading Arthur's Equipment ===");
         System.out.println("Excalibur Level: " + excalibur.getLevel() + " | Damage: " + excalibur.getDamage());
         System.out.println("Aegis Level: " + aegis.getLevel() + " | Defense: " + aegis.getDefense());
@@ -45,5 +43,17 @@ public class Main {
         System.out.println("=== Arthur Unequips Shield ===");
         System.out.println(arthur.getName() + " current Speed: " + arthur.getRunSpeed());
         System.out.println("Is Arthur still alive? " + arthur.isAlive());
+        System.out.println();
+
+        System.out.println("=== Edge Cases Test ===");
+        arthur.attack(arthur);
+        while (lancelot.isAlive()) {
+            arthur.attack(lancelot);
+        }
+        System.out.println("Is Lancelot alive? " + lancelot.isAlive());
+        arthur.attack(lancelot);
+        lancelot.attack(arthur);
+        lancelot.unequipSword();
+        System.out.println("Lancelot still holding sword after death? " + (lancelot.getSword() != null));
     }
 }

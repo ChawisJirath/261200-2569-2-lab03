@@ -23,6 +23,7 @@ public class RPGCharacter {
         return Math.max(speed,0);
     }
     public double receiverAttack(Sword attacker){
+        if (attacker == null || !this.isAlive()) return 0;
         double damage=attacker.getDamage();
         if(this.shield!=null) damage-=this.shield.getDefense();
         damage=Math.max(0,damage);
@@ -30,19 +31,40 @@ public class RPGCharacter {
         return damage;
     }
     public double attack(RPGCharacter target){
-        return (this.sword==null)?0:target.receiverAttack(this.sword);
+        if(target==null){
+            IO.println("Target is null.");
+            return 0;
+        }
+        if(target==this){
+            IO.println("Cannot attack yourself");
+            return 0;
+        }
+        if (!target.isAlive()) {
+            System.out.println(target.getName() + " is already dead.");
+            return 0;
+        }
+        if(!this.isAlive()){
+            IO.println(this.name+" is already dead.");
+            return 0;
+        }
+        if(this.sword==null){
+            IO.println("No sword cannot attack.");
+            return 0;
+        }
+
+        return target.receiverAttack(this.sword);
     }
     public void equipShield(Shield shield){
-        this.shield=shield;
+        if(this.isAlive()) this.shield=shield;
     }
     public void equipSword(Sword sword){
-        this.sword=sword;
+        if(this.isAlive()) this.sword=sword;
     }
     public void unequipShield(){
-        this.shield=null;
+        if(this.isAlive()) this.shield=null;
     }
     public void unequipSword(){
-        this.sword=null;
+        if(this.isAlive()) this.sword=null;
     }
     public String getName() {return name;}
     public double getLevel() { return level; }
